@@ -5,25 +5,113 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
-    main{
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        height:100vh;
-        width:100vw;
-
-
-    
-    }
-    h1{
-        color:red;
-    }
+        main{
+            height:100vh;
+            width:100vw;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+        }
+        h1{
+            color:red;
+            z-index:1;
+        }
+        img{
+            position:fixed;
+            height:50%;
+            left:0;
+            top:0;
+            z-index:2;
+        }
+        body{
+            margin:0;
+            overflow:hidden;
+            background-color: lightblue;
+        }
+        h2{
+            color:rgb(238, 255, 0);
+            margin:-10px;
+        }
+        
+        
+        
     </style>
 </head>
 <body>
     <main>
         <h1>Welcome to My Website</h1>
+        <h2>Frollino</h2>  
+        <img src="img/Screenshot 2026-11-19 alle 12.00.39.png" alt="Image">
+        
         
     </main>
+    <script>
+        const image = document.querySelector("img");
+        let x = 0;
+        let y = 0;
+        let velocityX = 0;
+        let velocityY = 0;
+        let flipX = 1;
+        let flipY = 1;
+        let animationStarted = false;
+
+        function startMoving() {
+            x = (window.innerWidth - image.offsetWidth) / 2;
+            y = (window.innerHeight - image.offsetHeight) / 2;
+
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 4;
+            velocityX = Math.cos(angle) * speed;
+            velocityY = Math.sin(angle) * speed;
+        }
+
+        function move() {
+            x += velocityX;
+            y += velocityY;
+
+            if (x <= 0) {
+                x = 0;
+                velocityX = Math.abs(velocityX);
+                flipX *= -1;
+            } else if (x + image.offsetWidth >= window.innerWidth) {
+                x = window.innerWidth - image.offsetWidth;
+                velocityX = -Math.abs(velocityX);
+                flipX *= -1;
+            }
+
+            if (y <= 0) {
+                y = 0;
+                velocityY = Math.abs(velocityY);
+                flipY *= -1;
+            } else if (y + image.offsetHeight >= window.innerHeight) {
+                y = window.innerHeight - image.offsetHeight;
+                velocityY = -Math.abs(velocityY);
+                flipY *= -1;
+            }
+
+            image.style.transform = `translate(${x}px, ${y}px) scale(${flipX}, ${flipY})`;
+            requestAnimationFrame(move);
+        }
+
+        function startAnimation() {
+            if (animationStarted) return;
+            animationStarted = true;
+            startMoving();
+            requestAnimationFrame(move);
+        }
+
+        image.addEventListener("load", startAnimation);
+
+        window.addEventListener("resize", () => {
+            x = Math.min(x, window.innerWidth - image.offsetWidth);
+            y = Math.min(y, window.innerHeight - image.offsetHeight);
+        });
+
+        if (image.complete) {
+            startAnimation();
+        }
+    </script>
+
 </body>
 </html>
